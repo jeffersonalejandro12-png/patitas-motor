@@ -60,3 +60,19 @@ Antes de programar anoté cómo se mueve la cola (`frente` y `final`) con Lola, 
 
 
 La `Cola` con nodos hace `encolar` y `desencolar` en $O(1)$ moviendo referencias sin recorrer nada. En cambio, `Array.prototype.shift()` es $O(n)$ cada vez que quita el primero porque tiene que correr el resto de elementos hacia atrás, y repetir eso 100.000 veces se vuelve $O(n^2)$.
+
+
+## MiniReto 7: Pila (LIFO) y deshacer/rehacer
+
+Usé `Pila` con `Nodo` (`tope` y `cantidad`) para mantener $O(1)$ en `apilar`, `desapilar`, `verTope`, `estaVacia` y `tamanio`.
+
+Traza de los 8 pasos (Lola):
+
+1. agregar A -> Lola: `[A]` | Deshacer: `[AGREGAR A]` | Rehacer: `[]`
+2. agregar B -> Lola: `[A, B]` | Deshacer: `[AGREGAR B, AGREGAR A]` | Rehacer: `[]`
+3. eliminar A -> Lola: `[B]` | Deshacer: `[ELIMINAR A, AGREGAR B, AGREGAR A]` | Rehacer: `[]`
+4. deshacer -> Lola: `[A, B]` | Deshacer: `[AGREGAR B, AGREGAR A]` | Rehacer: `[ELIMINAR A]`
+5. deshacer -> Lola: `[A]` | Deshacer: `[AGREGAR A]` | Rehacer: `[AGREGAR B, ELIMINAR A]`
+6. rehacer -> Lola: `[A, B]` | Deshacer: `[AGREGAR B, AGREGAR A]` | Rehacer: `[ELIMINAR A]`
+7. agregar C -> Lola: `[A, B, C]` | Deshacer: `[AGREGAR C, AGREGAR B, AGREGAR A]` | Rehacer: `[]`
+8. rehacer -> Lola: `[A, B, C]` (`false`, sin cambios) | Deshacer: `[AGREGAR C, AGREGAR B, AGREGAR A]` | Rehacer: `[]`

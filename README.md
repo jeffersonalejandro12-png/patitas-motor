@@ -1,15 +1,17 @@
 # patitas-motor
 
-Proyecto de práctica para la veterinaria Patitas (Envigado), construyendo estructuras de datos desde cero en Node.js.
+Núcleo de historial clínico y recepción para la clínica veterinaria Patitas (Envigado), hecho desde cero en Node.js usando estructuras de datos enlazadas.
 
 ## Avance actual
 
-- **MiniReto 1:** `src/Nodo.js`, `pruebas/nodos.js` y notas en `bitacora.md`.
-- **MiniReto 2:** `src/ListaEnlazada.js` (`agregarAlInicio` y `agregarAlFinal` en $O(1)$, `recorrer`, `aArreglo`, `estaVacia`, `obtenerTamanio`), `pruebas/lista.js` y bitácora.
-- **MiniReto 5:** `src/Cola.js` (cola FIFO con `frente` y `final` en $O(1)$), `pruebas/cola.js` con casos borde y prueba de 100.000 turnos vs. `push`/`shift`, más comparativa en `bitacora.md`.
+- **MiniReto 1:** `src/Nodo.js` y `pruebas/nodos.js` (atenciones de Lola enlazadas a mano, recorrido con `while` y costo total de `$275.000`).
+- **MiniReto 2:** `src/ListaEnlazada.js` (`agregarAlInicio` y `agregarAlFinal` en $O(1)$, `recorrer`, `aArreglo`, `estaVacia`, `obtenerTamanio`) y `pruebas/lista.js`.
+- **MiniReto 5:** `src/Cola.js` (cola FIFO con `frente` y `final` en $O(1)$) y `pruebas/cola.js` (casos borde y prueba de 100.000 turnos vs. `push`/`shift`).
+- **MiniReto 7:** `src/Pila.js` (pila LIFO en $O(1)$), `src/Editor.js` (deshacer/rehacer con dos pilas) y `pruebas/editor.js` (secuencia de 8 pasos).
 
-Para ejecutar:
+## Cómo ejecutar las pruebas
 
 node pruebas/nodos.js
 node pruebas/lista.js
 node pruebas/cola.js
+node pruebas/editor.js
