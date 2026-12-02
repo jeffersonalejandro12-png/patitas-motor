@@ -39,3 +39,24 @@ Antes de programar anoté qué cambia al insertar al inicio y al final en tres c
 - `estaVacia` y `obtenerTamanio`: tiempo $O(1)$ y espacio $O(1)$.
 - `recorrer`: tiempo $O(n)$ y espacio $O(1)$.
 - `aArreglo`: tiempo $O(n)$ y espacio $O(n)$.
+
+## MiniReto 5: Cola de turnos (FIFO)
+
+Antes de programar anoté cómo se mueve la cola (`frente` y `final`) con Lola, Toby y Mía:
+
+- Encolando 3 turnos: `frente -> [Lola] -> [Toby] -> [Mía] -> null` (`final -> [Mía]`)
+- Desencolando una vez (sale Lola):` frente -> [Toby] -> [Mía] -> null` (`final -> [Mía]`)
+
+
+
+### 100.000 turnos: `Cola` (nodos) vs. `Array` (`push`/`shift`)
+
+
+
+-  `Cola` con nodos: `49.469ms`
+
+-  `Array` (`push`/`shift`): `3.903s`
+
+
+
+La `Cola` con nodos hace `encolar` y `desencolar` en $O(1)$ moviendo referencias sin recorrer nada. En cambio, `Array.prototype.shift()` es $O(n)$ cada vez que quita el primero porque tiene que correr el resto de elementos hacia atrás, y repetir eso 100.000 veces se vuelve $O(n^2)$.
