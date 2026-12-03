@@ -21,3 +21,22 @@ node pruebas/editor.js
 node pruebas/catalogo.js
 node pruebas/catalogo-busquedas.js
 node pruebas/lista-recursiva.js
+
+---
+
+# patitas-motor (v1.0)
+
+Sistema base de gestión clínica, recepción prioritaria, edición reversible y catálogo de servicios para la clínica veterinaria **Patitas** (Envigado), construido en Node.js con estructuras de datos propias.
+
+## Arquitectura del proyecto
+
+- `src/estructuras/Nodo.js`: unidad básica enlazada (`dato`, `siguiente`).
+- `src/estructuras/ListaEnlazada.js`: lista con referencias `cabeza` y `cola` y recorridos iterativos/recursivos.
+- `src/estructuras/Cola.js`: cola FIFO con `frente` y `final` para turnos y urgencias.
+- `src/estructuras/Pila.js`: pila LIFO con `tope` para historial de cambios.
+- `src/dominio/RegistroClinico.js`: historiales clínicos por mascota respaldados por `ListaEnlazada`.
+- `src/dominio/Recepcion.js`: sala de espera con cola de urgencias y cola general.
+- `src/dominio/Editor.js`: operaciones reversibles (`agregar`, `eliminar`, `deshacer`, `rehacer`) con dos pilas.
+- `src/dominio/catalogo.js`: jerarquía de categorías y servicios con funciones recursivas.
+- `demo.js`: demostración integrada de las 5 secciones del sistema.
+- `pruebas/todo.js`: suite de pruebas con casos normales y bordes (`OK` / `FALLA`).

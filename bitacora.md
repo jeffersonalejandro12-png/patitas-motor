@@ -67,7 +67,6 @@ Traza de los 8 pasos (Lola):
 7. agregar C -> Lola: `[A, B, C]` | Deshacer: `[AGREGAR C, AGREGAR B, AGREGAR A]` | Rehacer: `[]`
 8. rehacer -> Lola: `[A, B, C]` (`false`, sin cambios) | Deshacer: `[AGREGAR C, AGREGAR B, AGREGAR A]` | Rehacer: `[]`
 
-
 ## MiniReto 9: Recursión sobre el catálogo
 
 Antes de programar definí base, reducción y combinación para cada función:
@@ -103,6 +102,7 @@ Antes de programar definí base, reducción y combinación para cada función:
 Si aplicas `* 0.9` dentro de cada llamada recursiva en vez de sumar todo primero y descontar una sola vez al final, cobras descuentos encadenados por nivel/rama.
 
 Ejemplo en **Cirugías** (bruto real = `$780.000`: Esterilización `$280.000 + $350.000 = $630.000` y Limpieza dental `$150.000`):
+
 - **Correcto (`precioPaquete`):** `$780.000 * 0.9 = $702.000`.
 - **Incorrecto (descontando en cada subcategoría/rama):** si Esterilización aplica `0.9` (`$567.000`), Limpieza dental aplica `0.9` (`$135.000`) y luego Cirugías vuelve a aplicar `0.9` (`($567.000 + $135.000) * 0.9 = $631.800`), el total queda mal calculado (`$631.800` en vez de `$702.000`).
 
@@ -118,15 +118,33 @@ Con 100.000 nodos, `tamanioRecursivo()` lanza `RangeError: Maximum call stack si
 
 ### Comparación iterativa vs. recursiva
 
-| Operación | Tiempo iterativo | Memoria iterativa | Tiempo recursivo | Memoria recursiva (call stack) |
-| :--- | :--- | :--- | :--- | :--- |
-| Tamaño / conteo | $O(1)$ (con `tamanio`) / $O(n)$ | $O(1)$ | $O(n)$ | $O(n)$ |
-| Costo total | $O(n)$ | $O(1)$ | $O(n)$ | $O(n)$ |
-| Buscar por condición | $O(n)$ | $O(1)$ | $O(n)$ | $O(n)$ |
-| Imprimir al revés | $O(n)$ (con pila/arreglo) | $O(n)$ | $O(n)$ | $O(n)$ |
+| Operación            | Tiempo iterativo                      | Memoria iterativa | Tiempo recursivo | Memoria recursiva (call stack) |
+| :-------------------- | :------------------------------------ | :---------------- | :--------------- | :----------------------------- |
+| Tamaño / conteo      | $O(1)$ (con `tamanio`) / $O(n)$ | $O(1)$          | $O(n)$         | $O(n)$                       |
+| Costo total           | $O(n)$                              | $O(1)$          | $O(n)$         | $O(n)$                       |
+| Buscar por condición | $O(n)$                              | $O(1)$          | $O(n)$         | $O(n)$                       |
+| Imprimir al revés    | $O(n)$ (con pila/arreglo)           | $O(n)$          | $O(n)$         | $O(n)$                       |
 
 ### Decisión oficial para el motor
 
 - **Tamaño:** dejar `obtenerTamanio()` ($O(1)$ tiempo y $O(1)$ espacio) como oficial, porque `tamanioRecursivo()` es $O(n)$ y falla con listas largas por desbordamiento de pila.
 - **Costo total y búsqueda:** dejar las versiones iterativas como oficiales, porque tienen el mismo tiempo $O(n)$ pero usan memoria constante $O(1)$ sin riesgo de `RangeError`.
 - **Imprimir al revés:** `imprimirAlReves()` es claro y limpio para historiales normales de clínica, aunque en historiales muy extensos conviene iterar con una pila explícita para no depender del límite de la *call stack*.
+
+
+## MiniReto 12: Cierre de patitas-motor v1.0
+
+### Resumen por MiniReto y decisiones de estructura
+
+1. **MiniReto 1 (Consulta cero):** `Nodo` y enlace manual; base común de lista, cola y pila.
+2. **MiniReto 2 (Lista enlazada):** `ListaEnlazada` con `cabeza` y `cola` en $O(1)$ para inserciones al inicio y al final.
+3. **MiniReto 3 (Corregir historial):** búsqueda, inserción y eliminación sobre listas para manipular atenciones con seguridad.
+4. **MiniReto 4 (Patitas v0.1):** `RegistroClinico` por mascota y reportes iniciales.
+5. **MiniReto 5 (Sala de espera):** `Cola` FIFO en $O(1)$ con nodos; elegida frente a `Array.shift()` ($O(n)$) por rendimiento en filas.
+6. **MiniReto 6 (Urgencias primero):** `Recepcion` con dos colas (`Cola` de urgencias y `Cola` general) para priorizar urgencias sin perder el orden FIFO interno.
+7. **MiniReto 7 (Deshacer y rehacer):** `Pila` LIFO en $O(1)$ y `Editor` con dos pilas (`deshacer` y `rehacer`), vaciando `rehacer` ante una nueva acción.
+8. **MiniReto 8 (Patitas v0.2):** integración de recepción, colas, pilas e historiales en simulación de atención.
+9. **MiniReto 9 (Catálogo anidado):** `contarServicios`, `listarCatalogo` y `profundidad` recursivos sobre árbol de categorías/subcategorías.
+10. **MiniReto 10 (Rutas y paquetes):** `buscarServicio`, `rutaDeServicio`, `precioPaquete` (descuento único al final) y `serviciosEnRango`.
+11. **MiniReto 11 (Historial recursivo):** operaciones recursivas en `ListaEnlazada`, `imprimirAlReves()` usando la call stack y prueba de desbordamiento con 100.000 nodos ($O(n)$ en pila); se mantienen las iterativas como oficiales por memoria $O(1)$.
+12. **MiniReto 12 (Patitas v1.0):** reorganización en `estructuras/` y `dominio/`, `demo.js`, `pruebas/todo.js`, `README.md` y cierre de la versión.
