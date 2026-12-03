@@ -9,6 +9,7 @@ Núcleo de historial clínico y recepción para la clínica veterinaria Patitas 
 - **MiniReto 5:** `src/Cola.js` (cola FIFO con `frente` y `final` en $O(1)$) y `pruebas/cola.js` (casos borde y prueba de 100.000 turnos vs. `push`/`shift`).
 - **MiniReto 7:** `src/Pila.js` (pila LIFO en $O(1)$), `src/Editor.js` (deshacer/rehacer con dos pilas) y `pruebas/editor.js` (secuencia de 8 pasos).
 - **MiniReto 9:** `src/catalogo.js` (`catalogo`, `contarServicios`, `listarCatalogo` y `profundidad` recursivos), `pruebas/catalogo.js` (prueba con subcategoría nueva) y diseño/traza en `bitacora.md`.
+- **MiniReto 10:** `buscarServicio`, `rutaDeServicio`, `precioPaquete` y `serviciosEnRango` en `src/catalogo.js`, `pruebas/catalogo-busquedas.js` y análisis del descuento repetido en `bitacora.md`.
 
 ## Cómo ejecutar las pruebas
 
@@ -17,3 +18,4 @@ node pruebas/lista.js
 node pruebas/cola.js
 node pruebas/editor.js
 node pruebas/catalogo.js
+node pruebas/catalogo-busquedas.js

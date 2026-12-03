@@ -95,3 +95,14 @@ Antes de programar definí base, reducción y combinación para cada función:
 3. Vuelve a `Cirugías` (`total = 2`) -> llama a `Limpieza dental`.
 4. Entra `contarServicios(Limpieza dental)` (`servicios = 1`) -> sin subcategorías -> retorna `1`.
 5. Vuelve a `Cirugías` (`total = 2 + 1 = 3`) -> retorna `3`.
+
+## MiniReto 10: Búsquedas, rutas, paquetes y rango de precios
+
+### Error común: aplicar el 10 % en cada llamada recursiva
+
+Si aplicas `* 0.9` dentro de cada llamada recursiva en vez de sumar todo primero y descontar una sola vez al final, cobras descuentos encadenados por nivel/rama.
+
+Ejemplo en **Cirugías** (bruto real = `$780.000`: Esterilización `$280.000 + $350.000 = $630.000` y Limpieza dental `$150.000`):
+- **Correcto (`precioPaquete`):** `$780.000 * 0.9 = $702.000`.
+- **Incorrecto (descontando en cada subcategoría/rama):** si Esterilización aplica `0.9` (`$567.000`), Limpieza dental aplica `0.9` (`$135.000`) y luego Cirugías vuelve a aplicar `0.9` (`($567.000 + $135.000) * 0.9 = $631.800`), el total queda mal calculado (`$631.800` en vez de `$702.000`).
+

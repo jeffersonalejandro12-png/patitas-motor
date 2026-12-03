@@ -89,10 +89,90 @@ function profundidad(categoria) {
 
   return 1 + maxSub;
 }
+function buscarServicio(categoria, nombre) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre === nombre) {
+      return servicio;
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    const encontrado = buscarServicio(sub, nombre);
+    if (encontrado !== null) {
+      return encontrado;
+    }
+  }
+
+  return null;
+}
+
+function rutaDeServicio(categoria, nombre) {
+  function buscarRuta(actual, caminoActual) {
+    const rutaConActual = [...caminoActual, actual.nombre];
+
+    for (const servicio of actual.servicios) {
+    if (servicio.nombre === nombre) {
+        return [...rutaConActual, servicio.nombre];
+      }
+    }
+
+    for (const sub of actual.subcategorias) {
+      const encontrada = buscarRuta(sub, rutaConActual);
+      if (encontrada !== null) {
+        return encontrada;
+      }
+    }
+
+    return null;
+  }
+
+  return buscarRuta(categoria, []);
+}
+
+function sumarServiciosRecursivo(categoria) {
+  let subtotal = 0;
+
+  for (const servicio of categoria.servicios) {
+    subtotal += servicio.precio;
+  }
+
+  for (const sub of categoria.subcategorias) {
+    subtotal += sumarServiciosRecursivo(sub);
+  }
+
+  return subtotal;
+}
+
+function precioPaquete(categoria) {
+  const totalBruto = sumarServiciosRecursivo(categoria);
+  return totalBruto * 0.9;
+}
+
+function serviciosEnRango(categoria, min, max) {
+  function recolectar(actual, acumulados) {
+    for (const servicio of actual.servicios) {
+      if (servicio.precio >= min && servicio.precio <= max) {
+        acumulados.push(servicio);
+      }
+    }
+
+    for (const sub of actual.subcategorias) {
+      recolectar(sub, acumulados);
+    }
+
+    return acumulados;
+  }
+
+  return recolectar(categoria, []);
+}
 
 module.exports = {
   catalogo,
   contarServicios,
   listarCatalogo,
-  profundidad
+  profundidad,
+  buscarServicio,
+  rutaDeServicio,
+  precioPaquete,
+  serviciosEnRango
 };
