@@ -1,4 +1,3 @@
-
 # Bitácora - patitas-motor
 
 ## MiniReto 1: Nodos y recorrido manual
@@ -16,7 +15,6 @@ cabeza -> [02/02 Vacunación] -> null
 [15/03 Control de peso] -> [20/05 Limpieza dental] -> null
 
 Al correr `pruebas/nodos.js` solo muestra la vacunación ($85.000) y se corta ahí. Pasa porque no hay un arreglo ni índices: si pierdes el `.siguiente` del primer nodo, el ciclo `while (actual !== null)` llega a `null` antes de tiempo y los demás nodos quedan sueltos, sin forma de llegar a ellos desde `cabeza`.
-
 
 ## MiniReto 2: ListaEnlazada con cabeza, cola y tamanio
 
@@ -47,20 +45,12 @@ Antes de programar anoté cómo se mueve la cola (`frente` y `final`) con Lola, 
 - Encolando 3 turnos: `frente -> [Lola] -> [Toby] -> [Mía] -> null` (`final -> [Mía]`)
 - Desencolando una vez (sale Lola):` frente -> [Toby] -> [Mía] -> null` (`final -> [Mía]`)
 
-
-
 ### 100.000 turnos: `Cola` (nodos) vs. `Array` (`push`/`shift`)
 
-
-
--  `Cola` con nodos: `49.469ms`
-
--  `Array` (`push`/`shift`): `3.903s`
-
-
+- `Cola` con nodos: `49.469ms`
+- `Array` (`push`/`shift`): `3.903s`
 
 La `Cola` con nodos hace `encolar` y `desencolar` en $O(1)$ moviendo referencias sin recorrer nada. En cambio, `Array.prototype.shift()` es $O(n)$ cada vez que quita el primero porque tiene que correr el resto de elementos hacia atrás, y repetir eso 100.000 veces se vuelve $O(n^2)$.
-
 
 ## MiniReto 7: Pila (LIFO) y deshacer/rehacer
 
@@ -76,3 +66,32 @@ Traza de los 8 pasos (Lola):
 6. rehacer -> Lola: `[A, B]` | Deshacer: `[AGREGAR B, AGREGAR A]` | Rehacer: `[ELIMINAR A]`
 7. agregar C -> Lola: `[A, B, C]` | Deshacer: `[AGREGAR C, AGREGAR B, AGREGAR A]` | Rehacer: `[]`
 8. rehacer -> Lola: `[A, B, C]` (`false`, sin cambios) | Deshacer: `[AGREGAR C, AGREGAR B, AGREGAR A]` | Rehacer: `[]`
+
+
+## MiniReto 9: Recursión sobre el catálogo
+
+Antes de programar definí base, reducción y combinación para cada función:
+
+- **`contarServicios(categoria)`:**
+
+  - Base: si `subcategorias` está vacía, el `for...of` no corre y devuelve `servicios.length`.
+  - Reducción: bajar a cada subcategoría `sub`.
+  - Combinación: sumar `servicios.length` más lo que devuelva `contarServicios(sub)` en cada rama.
+- **`listarCatalogo(categoria, nivel)`:**
+
+  - Base: si `subcategorias` está vacía, imprime el nombre y sus servicios con `"  ".repeat(nivel)` y termina.
+  - Reducción: llamar a `listarCatalogo(sub, nivel + 1)`.
+  - Combinación: cada llamada imprime su propio bloque en su nivel y delega los hijos un nivel más adentro.
+- **`profundidad(categoria)`:**
+
+  - Base: si `subcategorias.length === 0`, devuelve `1`.
+  - Reducción: calcular `profundidad(sub)` para cada subcategoría.
+  - Combinación: devolver `1 +` el mayor resultado de las subcategorías.
+
+### Traza de pila: `contarServicios` en "Cirugías"
+
+1. Entra `contarServicios(Cirugías)` (`servicios = 0`) -> llama a `Esterilización`.
+2. Entra `contarServicios(Esterilización)` (`servicios = 2`) -> sin subcategorías -> retorna `2`.
+3. Vuelve a `Cirugías` (`total = 2`) -> llama a `Limpieza dental`.
+4. Entra `contarServicios(Limpieza dental)` (`servicios = 1`) -> sin subcategorías -> retorna `1`.
+5. Vuelve a `Cirugías` (`total = 2 + 1 = 3`) -> retorna `3`.
