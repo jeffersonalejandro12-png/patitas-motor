@@ -106,3 +106,27 @@ Ejemplo en **Cirugías** (bruto real = `$780.000`: Esterilización `$280.000 + $
 - **Correcto (`precioPaquete`):** `$780.000 * 0.9 = $702.000`.
 - **Incorrecto (descontando en cada subcategoría/rama):** si Esterilización aplica `0.9` (`$567.000`), Limpieza dental aplica `0.9` (`$135.000`) y luego Cirugías vuelve a aplicar `0.9` (`($567.000 + $135.000) * 0.9 = $631.800`), el total queda mal calculado (`$631.800` en vez de `$702.000`).
 
+## MiniReto 11: Lista enlazada recursiva, pila de llamadas y comparativa
+
+### Por qué `imprimirAlReves()` funciona sin estructuras auxiliares
+
+Al llamar primero a `recorrerInverso(nodo.siguiente)` antes de imprimir `nodo.dato`, cada llamada queda pausada en la pila de llamadas esperando a que terminen los nodos siguientes. Cuando llega a `null`, empieza a desapilar desde el último nodo hacia atrás, imprimiendo primero el más reciente y al final el primero.
+
+### Prueba con 100.000 atenciones (`tamanioRecursivo()`)
+
+Con 100.000 nodos, `tamanioRecursivo()` lanza `RangeError: Maximum call stack size exceeded`. Cada llamada recursiva apila un marco (*frame*) en la *call stack* con su contexto y parámetro `nodo`, y la pila de V8/Node tiene un límite fijo de profundidad; al necesitar ~100.000 marcos encadenados ($O(n)$ de memoria en pila), se desborda.
+
+### Comparación iterativa vs. recursiva
+
+| Operación | Tiempo iterativo | Memoria iterativa | Tiempo recursivo | Memoria recursiva (call stack) |
+| :--- | :--- | :--- | :--- | :--- |
+| Tamaño / conteo | $O(1)$ (con `tamanio`) / $O(n)$ | $O(1)$ | $O(n)$ | $O(n)$ |
+| Costo total | $O(n)$ | $O(1)$ | $O(n)$ | $O(n)$ |
+| Buscar por condición | $O(n)$ | $O(1)$ | $O(n)$ | $O(n)$ |
+| Imprimir al revés | $O(n)$ (con pila/arreglo) | $O(n)$ | $O(n)$ | $O(n)$ |
+
+### Decisión oficial para el motor
+
+- **Tamaño:** dejar `obtenerTamanio()` ($O(1)$ tiempo y $O(1)$ espacio) como oficial, porque `tamanioRecursivo()` es $O(n)$ y falla con listas largas por desbordamiento de pila.
+- **Costo total y búsqueda:** dejar las versiones iterativas como oficiales, porque tienen el mismo tiempo $O(n)$ pero usan memoria constante $O(1)$ sin riesgo de `RangeError`.
+- **Imprimir al revés:** `imprimirAlReves()` es claro y limpio para historiales normales de clínica, aunque en historiales muy extensos conviene iterar con una pila explícita para no depender del límite de la *call stack*.
